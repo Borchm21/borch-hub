@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaxDown x Revolut Metal | Plan LIVE Gratis</title>
+  <meta name="description" content="Consigue tu Plan LIVE de TaxDown gratis por ser cliente Metal de Revolut. Asesor fiscal personal, presentación ante AEAT y mucho más.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background: #0E0E0E;
+      color: #F0F0F0;
+    }
+
+    /* ========== FULL PAGE CONTAINER ========== */
+    .page {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 24px 28px;
+      overflow: hidden;
+    }
+
+    /* ========== BRUSHED METAL BACKGROUND ========== */
+    .page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        /* brushed steel horizontal lines */
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,0.012) 2px,
+          rgba(255,255,255,0.012) 3px
+        ),
+        /* subtle radial highlight in center */
+        radial-gradient(ellipse 70% 50% at 50% 45%, rgba(56,189,248,0.04) 0%, transparent 70%),
+        /* base gradient */
+        linear-gradient(170deg, #1A1A1A 0%, #0E0E0E 40%, #111111 100%);
+      z-index: 0;
+    }
+
+    /* ========== FLOATING SILVER PARTICLES ========== */
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(192, 192, 192, 0.4);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+    }
+
+    .particle:nth-child(1)  { left:  8%; animation-duration: 9s;  animation-delay: 0s;   width: 2px; height: 2px; opacity: 0.3; }
+    .particle:nth-child(2)  { left: 15%; animation-duration: 12s; animation-delay: 2s;   width: 1px; height: 1px; opacity: 0.5; }
+    .particle:nth-child(3)  { left: 25%; animation-duration: 10s; animation-delay: 4s;   width: 3px; height: 3px; opacity: 0.2; }
+    .particle:nth-child(4)  { left: 38%; animation-duration: 14s; animation-delay: 1s;   width: 1px; height: 1px; opacity: 0.4; }
+    .particle:nth-child(5)  { left: 50%; animation-duration: 11s; animation-delay: 3s;   width: 2px; height: 2px; opacity: 0.3; }
+    .particle:nth-child(6)  { left: 62%; animation-duration: 13s; animation-delay: 5s;   width: 1px; height: 1px; opacity: 0.5; }
+    .particle:nth-child(7)  { left: 72%; animation-duration: 9s;  animation-delay: 0.5s; width: 2px; height: 2px; opacity: 0.2; }
+    .particle:nth-child(8)  { left: 80%; animation-duration: 15s; animation-delay: 3.5s; width: 3px; height: 3px; opacity: 0.25; }
+    .particle:nth-child(9)  { left: 88%; animation-duration: 10s; animation-delay: 1.5s; width: 1px; height: 1px; opacity: 0.4; }
+    .particle:nth-child(10) { left: 95%; animation-duration: 12s; animation-delay: 6s;   width: 2px; height: 2px; opacity: 0.3; }
+    .particle:nth-child(11) { left: 33%; animation-duration: 16s; animation-delay: 7s;   width: 1px; height: 1px; opacity: 0.35; }
+    .particle:nth-child(12) { left: 45%; animation-duration: 11s; animation-delay: 2.5s; width: 2px; height: 2px; opacity: 0.2; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ========== TOP BAR (LOGOS) ========== */
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .top-bar svg { display: block; }
+
+    .logo-separator {
+      font-size: 18px;
+      font-weight: 300;
+      color: #555;
+      user-select: none;
+    }
+
+    /* ========== GLASS CARD ========== */
+    .card-wrapper {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 620px;
+      padding: 12px 0;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      padding: 36px 36px 32px;
+      background: rgba(255,255,255,0.035);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    /* Metallic shimmer border animation */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 21px;
+      padding: 1px;
+      background: linear-gradient(
+        130deg,
+        transparent 0%,
+        transparent 30%,
+        rgba(192,192,192,0.35) 45%,
+        rgba(255,255,255,0.5) 50%,
+        rgba(192,192,192,0.35) 55%,
+        transparent 70%,
+        transparent 100%
+      );
+      background-size: 300% 100%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: shimmer 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Inner glow top-left */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(ellipse at center, rgba(56,189,248,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ========== CARD CONTENT ========== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15,212,142,0.1);
+      border: 1px solid rgba(15,212,142,0.25);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0FD48E;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0FD48E;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .headline {
+      font-size: clamp(20px, 3.5vw, 26px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .headline em {
+      font-style: normal;
+      color: #38BDF8;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: #999;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    /* ========== FEATURE GRID ========== */
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(56,189,248,0.08);
+    }
+
+    .feature-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .feature-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #D0D0D0;
+      line-height: 1.3;
+    }
+
+    /* ========== PRICE & CTA ========== */
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .price-old {
+      font-size: 22px;
+      font-weight: 600;
+      color: #555;
+      text-decoration: line-through;
+      text-decoration-color: #777;
+    }
+
+    .price-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .price-new {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0FD48E;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0E0E0E;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0FD48E 0%, #0BC37E 50%, #0FD48E 100%);
+      box-shadow:
+        0 0 20px rgba(15,212,142,0.25),
+        0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 30px rgba(15,212,142,0.35),
+        0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    /* CTA button shimmer */
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      animation: btn-shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes btn-shimmer {
+      0%   { left: -100%; }
+      50%  { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    /* ========== BOTTOM TRUST LINE ========== */
+    .trust {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .trust-value {
+      color: #999;
+      font-weight: 700;
+    }
+
+    .trust-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #444;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 640px) {
+      .page { padding: 16px 16px 20px; }
+      .card { padding: 24px 20px 24px; }
+      .features { gap: 8px; }
+      .feature { padding: 8px 10px; }
+      .feature-text { font-size: 11.5px; }
+      .headline { font-size: 19px; }
+      .trust { gap: 12px; }
+      .trust-item { font-size: 11px; }
+      .top-bar { gap: 14px; }
+      .top-bar .logo-revolut { width: 110px; }
+      .top-bar .logo-taxdown { width: 130px; }
+    }
+
+    @media (max-height: 680px) {
+      .card { padding: 24px 28px 22px; }
+      .badge { margin-bottom: 14px; padding: 4px 12px; font-size: 10px; }
+      .headline { font-size: 18px; margin-bottom: 6px; }
+      .subtitle { font-size: 13px; margin-bottom: 16px; }
+      .features { gap: 6px; margin-bottom: 16px; }
+      .feature { padding: 7px 10px; }
+      .feature-icon { width: 28px; height: 28px; }
+      .feature-text { font-size: 11px; }
+      .price-row { margin-bottom: 14px; gap: 12px; }
+      .price-old { font-size: 18px; }
+      .price-new { font-size: 22px; }
+      .cta-btn { padding: 13px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Floating particles -->
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <!-- ===== TOP BAR: LOGOS ===== -->
+    <div class="top-bar">
+      <!-- TaxDown Logo (white text + green diamonds) -->
+      <svg class="logo-taxdown" width="150" height="21" viewBox="0 0 175 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M44.3435 16.1112V8.20091H41.9866V5.26279H44.3435V2.13095L47.9274 1.38834V5.26279H52.7382V8.20091H47.9274V16.2081C47.9274 17.7148 48.4978 18.4682 49.6386 18.4682C50.0045 18.4682 50.3812 18.4036 50.7687 18.2745C51.1561 18.1453 51.4467 18.0162 51.6404 17.887L51.9633 17.6933L53.0287 20.3731C51.8018 21.1696 50.5211 21.5678 49.1866 21.5678C45.9579 21.5678 44.3435 19.7489 44.3435 16.1112Z" fill="white"/>
+        <path d="M71.8114 21.2449L77.3648 13.1408L71.8114 5.26279H75.7827L78.3011 8.91123L79.5926 10.8807C80.0877 10.0628 80.5074 9.4063 80.8518 8.91123L83.3702 5.26279H87.3415L81.7881 13.1408L87.3415 21.2449H83.3702L80.9809 17.7579L79.5926 15.4655C79.0975 16.3911 78.6347 17.1552 78.2042 17.7579L75.7827 21.2449H71.8114Z" fill="white"/>
+        <path d="M88.2382 13.27C88.2382 10.9238 88.9378 8.95428 90.3369 7.36145C91.7575 5.7471 93.5656 4.93992 95.7611 4.93992C96.7728 4.93992 97.7198 5.18746 98.6024 5.68252C99.5064 6.17759 100.238 6.87714 100.798 7.78118V0H104.382V21.2449H100.798V18.7588C100.238 19.6628 99.5172 20.3624 98.6346 20.8574C97.7521 21.331 96.7943 21.5678 95.7611 21.5678C93.5656 21.5678 91.7575 20.7713 90.3369 19.1785C88.9378 17.5642 88.2382 15.5947 88.2382 13.27ZM93.1458 9.78298C92.3064 10.7085 91.8866 11.8709 91.8866 13.27C91.8866 14.6691 92.3064 15.8314 93.1458 16.757C93.9853 17.661 95.0615 18.113 96.3746 18.113C97.6445 18.113 98.6992 17.661 99.5387 16.757C100.378 15.8529 100.798 14.6906 100.798 13.27C100.798 11.8709 100.378 10.7085 99.5387 9.78298C98.7207 8.85742 97.666 8.39464 96.3746 8.39464C95.0615 8.39464 93.9853 8.85742 93.1458 9.78298Z" fill="white"/>
+        <path d="M107.159 13.27C107.159 10.9668 107.988 9.00809 109.645 7.39374C111.303 5.75786 113.305 4.93992 115.651 4.93992C117.997 4.93992 119.999 5.75786 121.656 7.39374C123.314 9.00809 124.142 10.9668 124.142 13.27C124.142 15.5516 123.314 17.5104 121.656 19.1462C119.999 20.7606 117.997 21.5678 115.651 21.5678C113.305 21.5678 111.303 20.7606 109.645 19.1462C107.988 17.5104 107.159 15.5516 107.159 13.27ZM110.808 13.27C110.808 14.626 111.281 15.7776 112.228 16.7247C113.175 17.6503 114.316 18.113 115.651 18.113C116.985 18.113 118.126 17.6503 119.073 16.7247C120.02 15.7776 120.494 14.626 120.494 13.27C120.494 11.9355 120.02 10.7946 119.073 9.84755C118.126 8.87894 116.985 8.39464 115.651 8.39464C114.316 8.39464 113.175 8.87894 112.228 9.84755C111.281 10.7946 110.808 11.9355 110.808 13.27Z" fill="white"/>
+        <path d="M129.9 21.2772L124.637 5.26279H128.124L130.965 14.1094C131.095 14.4969 131.202 14.9381 131.288 15.4332C131.396 15.9283 131.471 16.3373 131.514 16.6601L131.579 17.1121C131.687 15.9713 131.848 14.9812 132.063 14.1417L134.42 5.26279H137.939L140.296 14.1417C140.383 14.5077 140.469 14.9381 140.555 15.4332C140.641 15.9283 140.705 16.3373 140.748 16.6601L140.781 17.1121C140.91 15.9713 141.114 14.9704 141.394 14.1094L144.235 5.26279H147.722L142.46 21.2772H139.231L136.745 12.3982L136.196 9.42782C136.045 10.6117 135.862 11.6018 135.647 12.3982L133.129 21.2772H129.9Z" fill="white"/>
+        <path d="M150.363 21.2449V5.26279H153.947V7.55517C155.109 5.81167 156.831 4.93992 159.113 4.93992C161.179 4.93992 162.653 5.56414 163.536 6.81257C164.419 8.03948 164.86 9.79374 164.86 12.0754V21.2449H161.276V12.5274C161.276 11.1067 161.05 10.0628 160.598 9.39554C160.146 8.72827 159.285 8.39464 158.015 8.39464C156.831 8.39464 155.852 8.81437 155.077 9.65383C154.323 10.4933 153.947 11.5695 153.947 12.8825V21.2449H150.363Z" fill="white"/>
+        <path d="M69.5055 21.3667V11.8725C69.5055 7.59563 67.2287 5.10835 62.5553 5.10835C59.979 5.10835 58.2714 5.65434 56.5338 6.44299L57.5224 9.38526C58.9604 8.7786 60.2785 8.38428 62.046 8.38428C64.5625 8.38428 65.9406 9.59759 65.9406 11.8119V12.1152C64.7123 11.7209 63.484 11.4479 61.5667 11.4479C57.8819 11.4479 55.1557 13.1465 55.1557 16.6954V16.7561C55.1557 19.9714 57.792 21.7003 60.7878 21.7003C63.1844 21.7003 64.8321 20.6993 65.9106 19.395V21.3667H69.5055ZM66.0005 15.5731C66.0005 17.5751 64.203 18.94 61.8064 18.94C60.0988 18.94 58.7507 18.0907 58.7507 16.5741V16.5134C58.7507 14.9665 60.0988 14.0262 62.3756 14.0262C63.7836 14.0262 65.0718 14.2991 66.0005 14.6631V15.5731Z" fill="white"/>
+        <rect x="5.07715" y="0.518066" width="7.18024" height="7.18024" transform="rotate(45 5.07715 0.518066)" fill="#0FD48E"/>
+        <rect x="17.4873" y="0.518066" width="7.18024" height="15.9561" transform="rotate(45 17.4873 0.518066)" fill="#0FD48E"/>
+        <rect x="29.9001" y="0.518066" width="7.18024" height="24.7319" transform="rotate(45 29.9001 0.518066)" fill="#0FD48E"/>
+      </svg>
+
+      <span class="logo-separator">&times;</span>
+
+      <!-- Revolut Logo (white) -->
+      <svg class="logo-revolut" width="120" height="26" viewBox="0 0 145 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_metal)">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M98.8039 0H104.491V31.7312H98.8039V0ZM144.861 13.3685V8.44442H138.98V2.02446H133.293V25.4298C133.293 27.5804 133.834 29.2193 134.901 30.3012C135.967 31.384 137.629 31.9329 139.84 31.9329H144.861V27.0089H141.187C140.388 27.0089 139.815 26.8332 139.483 26.4863C139.178 26.1688 138.98 25.3668 138.98 24.4433V13.3685H144.861ZM60.1717 25.555L66.0521 8.44375H72.027L63.5381 31.7315H56.8054L48.3164 8.44375H54.2913L60.1717 25.555ZM124.023 20.1099C124.023 21.5842 123.799 22.8668 123.359 23.922C122.922 24.9715 122.296 25.7761 121.498 26.3128C120.7 26.8495 119.719 27.1217 118.582 27.1217C116.956 27.1217 115.729 26.5873 114.936 25.5339C114.134 24.4693 113.727 22.8558 113.727 20.7385V8.44438H108.04V21.3671C108.04 23.3793 108.291 25.086 108.788 26.4392C109.285 27.7965 109.968 28.9006 110.817 29.7202C111.666 30.5389 112.657 31.1302 113.763 31.4783C114.863 31.8246 116.047 32 117.281 32C119.059 32 120.531 31.6775 121.654 31.0414C122.678 30.4595 123.537 29.7792 124.209 29.0163L124.718 31.7311H129.71V8.44438H124.023V20.1099ZM90.11 9.67245C88.3177 8.67873 86.1894 8.17529 83.7851 8.17529C81.4102 8.17529 79.2898 8.67873 77.4827 9.67213C75.6735 10.6681 74.2519 12.0746 73.2573 13.8525C72.2642 15.6288 71.7607 17.7342 71.7607 20.1099C71.7607 22.4565 72.2642 24.5472 73.2573 26.3235C74.2513 28.1008 75.6732 29.507 77.4827 30.5028C79.2898 31.4963 81.4103 31.9997 83.7851 31.9997C86.1893 31.9997 88.3176 31.4963 90.11 30.5025C91.9042 29.5072 93.3182 28.1011 94.3126 26.3235C95.306 24.5462 95.8097 22.4555 95.8097 20.1099C95.8097 17.7351 95.306 15.6297 94.3126 13.8524C93.3176 12.0743 91.9039 10.6677 90.11 9.67245ZM87.1053 26.3115C86.1891 26.9081 85.0721 27.2108 83.7854 27.2108C82.5282 27.2108 81.4184 26.9082 80.4868 26.3113C79.5536 25.7137 78.8218 24.8703 78.3111 23.8041C77.7983 22.7369 77.5379 21.4942 77.5379 20.1099C77.5379 18.6971 77.798 17.4472 78.3111 16.3945C78.8215 15.3427 79.5539 14.499 80.488 13.8864C81.4193 13.2744 82.5288 12.9642 83.7853 12.9642C85.0714 12.9642 86.1878 13.2744 87.1043 13.8857C88.0234 14.4987 88.7486 15.3427 89.2602 16.3948C89.7727 17.45 90.0327 18.7 90.0327 20.11C90.0327 21.4911 89.7727 22.7342 89.2602 23.8041C88.7487 24.8705 88.0238 25.714 87.1053 26.3115ZM5.91055 7.83115H0V31.7315H5.91055V7.83115ZM24.4458 9.19786C24.4458 4.12638 20.316 0.00034332 15.2395 0.00034332H0V5.10442H14.5149C16.8123 5.10442 18.7153 6.9093 18.7574 9.12758C18.7784 10.2383 18.3615 11.2866 17.5836 12.0793C16.8054 12.8722 15.7656 13.3092 14.6558 13.3092H9.00146C8.80072 13.3092 8.63733 13.4723 8.63733 13.6731V18.2094C8.63733 18.2866 8.66116 18.3603 8.70599 18.4224L18.2994 31.7316H25.3219L15.7062 18.386C20.5487 18.1429 24.4458 14.0742 24.4458 9.19786ZM42.6203 9.53693C40.9177 8.63325 38.8961 8.17529 36.6116 8.17529C34.3242 8.17529 32.2791 8.67905 30.5329 9.67309C28.7838 10.6681 27.4078 12.0749 26.4432 13.8537C25.4796 15.6285 24.9912 17.7486 24.9912 20.1554C24.9912 22.5011 25.4871 24.5911 26.4658 26.3677C27.4466 28.1484 28.8613 29.5474 30.6699 30.5257C32.4751 31.5041 34.6405 32 37.1053 32C39.0607 32 40.8167 31.6337 42.3245 30.9106C43.8326 30.1857 45.0638 29.1986 45.9841 27.9765C46.8583 26.815 47.4481 25.5013 47.7366 24.0723L47.7677 23.9198H42.1118L42.0851 24.0114C41.7737 25.0773 41.1695 25.9195 40.2887 26.5152C39.3433 27.1557 38.1821 27.4806 36.8368 27.4806C35.6966 27.4806 34.6668 27.2363 33.7763 26.7545C32.8901 26.2755 32.1972 25.5905 31.7173 24.7178C31.2355 23.8421 30.9613 22.7884 30.9027 21.5924V21.4054H47.9869L48.006 21.301C48.0656 20.9732 48.1039 20.6354 48.1205 20.2957C48.1346 19.9647 48.1428 19.6341 48.1428 19.3004C48.1123 17.0441 47.608 15.0595 46.6441 13.4011C45.6764 11.7408 44.3226 10.4406 42.6203 9.53693ZM40.5479 13.9224C41.5196 14.7402 42.1241 15.9023 42.3458 17.3788H31.0991C31.2276 16.4208 31.5457 15.5911 32.0454 14.9105C32.5696 14.1966 33.2411 13.6357 34.0416 13.2433C34.843 12.8497 35.7229 12.6499 36.6564 12.6499C38.2345 12.6498 39.5438 13.078 40.5479 13.9224Z" fill="white"/>
+        </g>
+        <defs>
+          <clipPath id="clip0_metal">
+            <rect width="145" height="32" fill="white"/>
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- ===== GLASS CARD ===== -->
+    <div class="card-wrapper">
+      <div class="card">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Exclusivo Metal
+        </div>
+
+        <h1 class="headline">Tu Plan LIVE de TaxDown,<br><em>gratis</em> por ser Metal de Revolut</h1>
+        <p class="subtitle">Un asesor fiscal real a tu lado. Declaración sin complicaciones.</p>
+
+        <!-- Feature grid: 4 items -->
+        <div class="features">
+          <!-- 1: Expert review -->
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4"/>
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+            </div>
+            <span class="feature-text">Revisión por<br>experto fiscal</span>
+          </div>
+
+          <!-- 2: Live chat -->
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <span class="feature-text">Chat directo<br>con asesor</span>
+          </div>
+
+          <!-- 3: AEAT filing -->
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <span class="feature-text">Presentación<br>ante la AEAT</span>
+          </div>
+
+          <!-- 4: Modelo 030 -->
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <span class="feature-text">Modelo 030<br>incluido</span>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="price-row">
+          <span class="price-old">45&euro;/año</span>
+          <span class="price-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </span>
+          <span class="price-new">Gratis</span>
+        </div>
+
+        <!-- CTA -->
+        <a class="cta-btn" href="https://taxdown.es/landings-partners/revolutmetalclientes">Empieza gratis</a>
+      </div>
+    </div>
+
+    <!-- ===== TRUST LINE ===== -->
+    <div class="trust">
+      <div class="trust-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#38BDF8" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        <span class="trust-value">4.7&#9733;</span> Google Reviews
+      </div>
+      <div class="trust-dot"></div>
+      <div class="trust-item">
+        <span class="trust-value">1.5M+</span> usuarios
+      </div>
+      <div class="trust-dot"></div>
+      <div class="trust-item">
+        <span class="trust-value">362&euro;</span> ahorro medio
+      </div>
+      <div class="trust-dot"></div>
+      <div class="trust-item">
+        <span class="trust-value">97%</span> recomendación
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

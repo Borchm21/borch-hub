@@ -1,0 +1,28 @@
+# Archivos sensibles - NUNCA subir a GitHub
+.env
+.env.*
+secrets/
+*.key
+*.pem
+credentials.json
+
+# Configuracion local de Claude Code (personal, no compartir)
+.claude/settings.local.json
+
+# Dependencias (se reinstalan con npm install)
+node_modules/
+__pycache__/
+venv/
+.venv/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.log
+.cache/
+dist/
+build/
